@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pewność Siebie — Zacznij Dziś</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0f0e0d;
+      --cream: #f5f0e8;
+      --gold: #c8a96e;
+      --rust: #b84a2e;
+      --sage: #7a8c6e;
+      --light: #faf7f2;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      background: var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 60px 80px 80px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-left::after {
+      content: '';
+      position: absolute;
+      right: -40px;
+      top: 0;
+      bottom: 0;
+      width: 80px;
+      background: var(--ink);
+      clip-path: polygon(0 0, 0 100%, 100% 100%);
+      z-index: 3;
+    }
+
+    .label {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(52px, 6vw, 88px);
+      line-height: 1.0;
+      color: var(--cream);
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.4s forwards;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      line-height: 1.7;
+      color: rgba(245,240,232,0.65);
+      max-width: 380px;
+      margin-bottom: 52px;
+      font-weight: 300;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.6s forwards;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.8s forwards;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--ink);
+      padding: 16px 36px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover { background: var(--cream); transform: translateY(-2px); }
+
+    .btn-ghost {
+      color: rgba(245,240,232,0.5);
+      font-size: 13px;
+      text-decoration: none;
+      letter-spacing: 1px;
+      border-bottom: 1px solid rgba(245,240,232,0.2);
+      padding-bottom: 2px;
+      transition: color 0.3s;
+    }
+    .btn-ghost:hover { color: var(--cream); }
+
+    .hero-right {
+      background: var(--light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 80px 80px 120px;
+      position: relative;
+    }
+
+    .big-number {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(180px, 20vw, 280px);
+      font-weight: 900;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 2px var(--gold);
+      opacity: 0.18;
+      position: absolute;
+      right: -20px;
+      bottom: -30px;
+      user-select: none;
+    }
+
+    .quote-card {
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 1s forwards;
+    }
+
+    .quote-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 120px;
+      color: var(--gold);
+      line-height: 0.6;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .quote-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 2.5vw, 32px);
+      line-height: 1.4;
+      color: var(--ink);
+      max-width: 380px;
+      margin-bottom: 24px;
+    }
+
+    .quote-author {
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+
+    /* ─── STATS ─── */
+    .stats {
+      background: var(--rust);
+      padding: 60px 80px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+
+    .stat { border-left: 2px solid rgba(245,240,232,0.3); padding-left: 32px; }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 52px;
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: rgba(245,240,232,0.7);
+      letter-spacing: 1px;
+      line-height: 1.5;
+    }
+
+    /* ─── FILARY ─── */
+    .pillars {
+      padding: 120px 80px;
+      background: var(--cream);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 24px;
+      margin-bottom: 80px;
+    }
+
+    .section-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      color: var(--gold);
+      letter-spacing: 3px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 4vw, 56px);
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .pillar {
+      background: var(--ink);
+      padding: 52px 44px;
+      color: var(--cream);
+      transition: background 0.4s ease;
+      cursor: default;
+    }
+
+    .pillar:hover { background: #1e1d1a; }
+    .pillar:hover .pillar-icon { transform: scale(1.1) rotate(-5deg); }
+
+    .pillar-icon {
+      font-size: 40px;
+      margin-bottom: 28px;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .pillar-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      color: var(--gold);
+      letter-spacing: 3px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .pillar-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .pillar-text {
+      font-size: 14px;
+      line-height: 1.7;
+      color: rgba(245,240,232,0.6);
+      font-weight: 300;
+    }
+
+    /* ─── MANIFEST ─── */
+    .manifest {
+      background: var(--ink);
+      padding: 120px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: center;
+    }
+
+    .manifest-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px, 4.5vw, 64px);
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 40px;
+    }
+
+    .manifest-title span { color: var(--gold); font-style: italic; }
+
+    .manifest-text {
+      font-size: 16px;
+      line-height: 1.9;
+      color: rgba(245,240,232,0.6);
+      font-weight: 300;
+      margin-bottom: 24px;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .step-circle {
+      width: 56px;
+      height: 56px;
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--gold);
+      flex-shrink: 0;
+      transition: background 0.3s;
+    }
+
+    .step:hover .step-circle { background: var(--gold); color: var(--ink); }
+
+    .step-content h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+
+    .step-content p {
+      font-size: 14px;
+      color: rgba(245,240,232,0.55);
+      line-height: 1.6;
+    }
+
+    /* ─── CTA BOTTOM ─── */
+    .cta-section {
+      background: var(--gold);
+      padding: 100px 80px;
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px, 5vw, 72px);
+      color: var(--ink);
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .cta-section p {
+      font-size: 18px;
+      color: rgba(15,14,13,0.65);
+      margin-bottom: 52px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 20px 52px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+    }
+    .btn-dark:hover { background: var(--rust); transform: translateY(-3px); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--ink);
+      padding: 40px 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--cream);
+      letter-spacing: 1px;
+    }
+
+    .footer-logo span { color: var(--gold); }
+
+    .footer-copy {
+      font-size: 12px;
+      color: rgba(245,240,232,0.35);
+      letter-spacing: 1px;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 80px 40px 60px; }
+      .hero-left::after { display: none; }
+      .hero-right { display: none; }
+      .stats { grid-template-columns: 1fr; padding: 60px 40px; }
+      .pillars { padding: 80px 40px; }
+      .pillars-grid { grid-template-columns: 1fr; gap: 2px; }
+      .manifest { grid-template-columns: 1fr; padding: 80px 40px; gap: 60px; }
+      .cta-section { padding: 80px 40px; }
+      footer { flex-direction: column; gap: 16px; padding: 40px; text-align: center; }
+      .section-header { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <span class="label">Rozwój osobisty · Pewność siebie</span>
+      <h1 class="hero-title">
+        Przestań<br>
+        się<br>
+        <em>bać.</em>
+      </h1>
+      <p class="hero-desc">
+        Pewność siebie to nie cecha charakteru — to umiejętność.
+        Można się jej nauczyć. Możesz zacząć dziś.
+      </p>
+      <div class="cta-row">
+        <a href="#start" class="btn-primary">Zacznij teraz</a>
+        <a href="#filary" class="btn-ghost">Dowiedz się więcej</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="big-number">PS</div>
+      <div class="quote-card">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">Odwaga nie polega na braku strachu — lecz na działaniu mimo niego.</p>
+        <span class="quote-author">Nelson Mandela</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-num">87%</div>
+      <div class="stat-label">ludzi odczuwa brak pewności siebie w ważnych momentach życia</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">21 dni</div>
+      <div class="stat-label">wystarczy na zbudowanie nowego nawyku myślowego</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">1 krok</div>
+      <div class="stat-label">dzieli cię od rozpoczęcia realnej zmiany</div>
+    </div>
+  </section>
+
+  <!-- FILARY -->
+  <section class="pillars" id="filary">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Trzy filary<br>pewności siebie</h2>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar">
+        <span class="pillar-icon">🧠</span>
+        <span class="pillar-num">01 · Mindset</span>
+        <h3 class="pillar-title">Zmień swój dialog wewnętrzny</h3>
+        <p class="pillar-text">Twój umysł mówi do ciebie cały czas. Naucz się, jak zamienić wewnętrznego krytyka w sojusznika — bez bycia naiwnym.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">🏋️</span>
+        <span class="pillar-num">02 · Działanie</span>
+        <h3 class="pillar-title">Mała odwaga każdego dnia</h3>
+        <p class="pillar-text">Pewność buduje się przez działanie, nie przez czekanie aż "będziesz gotowy". Każdy mały krok liczy się bardziej niż myślisz.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">🌱</span>
+        <span class="pillar-num">03 · Tożsamość</span>
+        <h3 class="pillar-title">Kim się stajesz</h3>
+        <p class="pillar-text">Prawdziwa zmiana zaczyna się gdy mówisz: "Jestem osobą, która..." zamiast "Próbuję...". Tożsamość to fundament.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANIFEST -->
+  <section class="manifest" id="start">
+    <div>
+      <h2 class="manifest-title">Jak to <span>wygląda</span> w praktyce?</h2>
+      <p class="manifest-text">Nie chodzi o afirmacje w lustrze. Chodzi o konkretne ćwiczenia, które zmieniają sposób w jaki patrzysz na siebie i na świat.</p>
+      <p class="manifest-text">Każdy z nas zaczynał od zera. Różnica między ludźmi pewnym siebie a resztą to nie talent — to nawyki.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-circle">1</div>
+        <div class="step-content">
+          <h4>Zdefiniuj swój strach</h4>
+          <p>Nie możesz pokonać czegoś czego nie rozumiesz. Nazwij co cię blokuje.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-circle">2</div>
+        <div class="step-content">
+          <h4>Zrób jeden mały krok</h4>
+          <p>Nie musisz od razu skakać na głęboką wodę. Pierwsze 10 sekund odwagi to wszystko.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-circle">3</div>
+        <div class="step-content">
+          <h4>Powtarzaj i świętuj</h4>
+          <p>Każde działanie mimo strachu buduje nową tożsamość. Zauważaj swój postęp.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <h2>Zacznij jutro.<br>Nie — dziś.</h2>
+    <p>Najgorsza decyzja to ta, której nigdy nie podjąłeś. Twój czas zaczyna się teraz.</p>
+    <a href="mailto:kontakt@pewnoscsiebie.pl" class="btn-dark">Napisz do nas</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Pewność<span>Siebie</span>.pl</div>
+    <div class="footer-copy">© 2024 pewnoscsiebie.pl — Wszelkie prawa zastrzeżone</div>
+  </footer>
+
+</body>
+</html>
